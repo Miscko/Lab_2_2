@@ -1,0 +1,10 @@
+### Post hotels
+POST http://localhost:8080/api/hotels
+Content-Type: application/json
+
+{
+  "name": "Hotel Lviv",
+  "city": "Lviv",
+  "address": "Shevchenka 10",
+  "rating": 4
+}

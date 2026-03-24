@@ -1,0 +1,183 @@
+### Перевірка, що застосунок працює
+GET http://localhost:8080/test
+
+###
+
+### Отримати всі готелі
+GET http://localhost:8080/api/hotels
+
+###
+
+### Створити тариф
+POST http://localhost:8080/api/tariffs
+Content-Type: application/json
+
+{
+  "name": "Summer Tariff",
+  "season": "SUMMER",
+  "multiplier": 1.3,
+  "cancellationPenaltyPercent": 20
+}
+
+###
+
+### Отримати всі тарифи
+GET http://localhost:8080/api/tariffs
+
+###
+
+### Створити готель
+POST http://localhost:8080/api/hotels
+Content-Type: application/json
+
+{
+  "name": "Hotel Lviv",
+  "city": "Lviv",
+  "address": "Shevchenka 10",
+  "rating": 4
+}
+
+###
+
+### Отримати всі готелі
+GET http://localhost:8080/api/hotels
+
+###
+
+### Створити номер
+POST http://localhost:8080/api/rooms
+Content-Type: application/json
+
+{
+  "number": "101",
+  "type": "STANDARD",
+  "capacity": 2,
+  "basePrice": 2000,
+  "hotelId": 1,
+  "tariffId": 1
+}
+
+###
+
+### Отримати всі номери
+GET http://localhost:8080/api/rooms
+
+###
+
+### Створити клієнта
+POST http://localhost:8080/api/clients
+Content-Type: application/json
+
+{
+  "fullName": "Ivan Petrenko",
+  "email": "ivan@gmail.com",
+  "phone": "+380671112233"
+}
+
+###
+
+### Отримати всіх клієнтів
+GET http://localhost:8080/api/clients
+
+###
+
+### Перевірити доступність номера
+POST http://localhost:8080/api/bookings/check-availability
+Content-Type: application/json
+
+{
+  "roomId": 1,
+  "checkIn": "2026-04-10",
+  "checkOut": "2026-04-13"
+}
+
+###
+
+### Створити бронювання
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "clientId": 1,
+  "roomId": 1,
+  "checkIn": "2026-04-10",
+  "checkOut": "2026-04-13"
+}
+
+###
+
+### Отримати всі бронювання
+GET http://localhost:8080/api/bookings
+
+###
+
+### Перевірити доступність номера повторно
+POST http://localhost:8080/api/bookings/check-availability
+Content-Type: application/json
+
+{
+  "roomId": 1,
+  "checkIn": "2026-04-10",
+  "checkOut": "2026-04-13"
+}
+
+###
+
+### Отримати історію бронювань клієнта
+GET http://localhost:8080/api/clients/1/bookings
+
+###
+
+### Створити платіж для бронювання
+POST http://localhost:8080/api/payments/booking/1
+
+###
+
+### Отримати всі платежі
+GET http://localhost:8080/api/payments
+
+###
+
+### Скасувати бронювання
+POST http://localhost:8080/api/bookings/1/cancel
+
+###
+
+### Спробувати скасувати бронювання повторно
+POST http://localhost:8080/api/bookings/1/cancel
+
+###
+
+### Отримати бронювання за id
+GET http://localhost:8080/api/bookings/1
+
+###
+
+### Отримати неіснуючий готель
+GET http://localhost:8080/api/hotels/99
+
+###
+
+### Спробувати створити некоректний готель
+POST http://localhost:8080/api/hotels
+Content-Type: application/json
+
+{
+  "name": "",
+  "city": "",
+  "address": "",
+  "rating": 10
+}
+
+###
+
+### Спробувати створити некоректне бронювання з неправильними датами
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "clientId": 1,
+  "roomId": 1,
+  "checkIn": "2026-04-15",
+  "checkOut": "2026-04-10"
+}
